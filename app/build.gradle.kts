@@ -8,6 +8,7 @@ plugins {
 afterEvaluate {
   val multiModules =
     listOf(
+      "",
       ":domain",
       ":persistence",
       ":infra",
