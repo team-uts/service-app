@@ -1,4 +1,4 @@
-CREATE TABLE `member_authentications`
+CREATE TABLE IF NOT EXISTS `member_authentications`
 (
     id                      BIGINT UNSIGNED     NOT NULL AUTO_INCREMENT     PRIMARY KEY,
     member_id               BIGINT UNSIGNED     NOT NULL COMMENT 'member ID',
