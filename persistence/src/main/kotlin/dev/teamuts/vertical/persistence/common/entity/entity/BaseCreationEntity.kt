@@ -17,7 +17,7 @@ abstract class BaseCreationEntity {
     protected set
 
   @CreatedBy
-  @Column(name = "created_by", nullable = false, updatable = false)
+  @Column(name = "created_by", nullable = false, updatable = false, comment = "creator")
   lateinit var createdBy: String
     protected set
 }

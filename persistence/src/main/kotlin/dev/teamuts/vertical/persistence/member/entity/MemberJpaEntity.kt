@@ -29,7 +29,8 @@ private const val TABLE_ABBR = "m"
       ),
     ],
 )
-class MemberJpaEntity(
+class MemberJpaEntity
+protected constructor(
   userId: String,
   username: String,
   email: String?,
@@ -42,25 +43,25 @@ class MemberJpaEntity(
   var id: Long = 0L
     protected set
 
-  @Column(name = "user_id", nullable = false, length = 40)
+  @Column(name = "user_id", nullable = false, length = 40, comment = "member unique user ID")
   var userId: String = userId
     protected set
 
-  @Column(name = "username", nullable = false, length = 40)
+  @Column(name = "username", nullable = false, length = 40, comment = "member username(nickname)")
   var username: String = username
     protected set
 
-  @Column(name = "email", length = 254)
+  @Column(name = "email", length = 254, comment = "member email")
   var email: String? = email
     protected set
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "status", nullable = false, length = 32)
+  @Column(name = "status", nullable = false, length = 32, comment = "member status")
   var status: MemberStatus = status
     protected set
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "role_type", nullable = false, length = 32)
+  @Column(name = "role_type", nullable = false, length = 32, comment = "member role")
   var roleType: RoleType = roleType
     protected set
 

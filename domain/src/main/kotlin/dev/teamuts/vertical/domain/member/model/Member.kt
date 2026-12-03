@@ -5,9 +5,12 @@ import dev.teamuts.shared.domain.annotation.DomainModel
 import dev.teamuts.shared.domain.constant.ModelSourceType
 import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.vertical.domain.member.constant.MemberStatus
+import dev.teamuts.vertical.domain.member.error.MemberErrorCode
+import dev.teamuts.vertical.domain.member.error.MemberException
 
 @DomainModel
-class Member(
+class Member
+private constructor(
   id: Long = 0L,
   sourceType: ModelSourceType,
   val userId: String,
@@ -34,6 +37,12 @@ class Member(
         status = status,
         roleType = roleType,
       )
+    }
+  }
+
+  fun checkActivated() {
+    check(status == MemberStatus.ACTIVATED) {
+      throw MemberException.of(MemberErrorCode.NOT_ACTIVE_MEMBER, status)
     }
   }
 }

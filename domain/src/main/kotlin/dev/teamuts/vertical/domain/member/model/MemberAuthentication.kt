@@ -6,7 +6,8 @@ import dev.teamuts.shared.domain.model.BaseIdentifiableModel
 import dev.teamuts.vertical.domain.member.constant.OAuthProviderType
 
 @DomainModel
-class MemberAuthentication(
+class MemberAuthentication
+private constructor(
   id: Long = 0L,
   sourceType: ModelSourceType,
   val memberId: Long,

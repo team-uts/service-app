@@ -17,7 +17,7 @@ abstract class BaseAuditableEntity : BaseCreationEntity() {
     protected set
 
   @LastModifiedBy
-  @Column(name = "updated_by")
+  @Column(name = "updated_by", comment = "updater")
   lateinit var updatedBy: String
     protected set
 }
